@@ -137,6 +137,9 @@ export default function App() {
 function Intro({ onStart }) {
   return (
     <section className="panel intro">
+      <p className="brandmark">
+        <span className="hood-tag big brandtag">onviuries</span>
+      </p>
       <p className="kicker">Barcelona</p>
       <h1>Where should you live?</h1>
       <p className="lede">
@@ -149,15 +152,26 @@ function Intro({ onStart }) {
   );
 }
 
+function BrandBar() {
+  return (
+    <header className="brandbar">
+      <span className="hood-tag home brandbar-name">onviuries</span>
+      <span className="brandbar-sub">Barcelona</span>
+    </header>
+  );
+}
+
 function Quiz({ step, total, onChoose }) {
   const question = QUESTIONS[step];
   return (
-    <section className="panel quiz" key={question.id}>
+    <section className="panel quiz">
+      <BrandBar />
       <div className="progress" aria-hidden="true">
         {Array.from({ length: total }, (_, index) => (
           <span key={index} className={index <= step ? "on" : ""} />
         ))}
       </div>
+      <div className="quiz-step" key={question.id}>
       <p className="kicker">
         {step + 1} / {total}
       </p>
@@ -172,6 +186,7 @@ function Quiz({ step, total, onChoose }) {
             {option.text}
           </button>
         ))}
+      </div>
       </div>
     </section>
   );
